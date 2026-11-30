@@ -3,8 +3,10 @@
 End-to-end validation of the embedded container image approach using the local
 CAA **BYOM** (Bring Your Own Machine) setup on a kind cluster.  This proves the
 adapted changes (guest-components `reference_db` patch + CAA podvm embedded
-image support) work on the latest release bases (guest-components v0.21.0,
-cloud-api-adaptor v0.22.0).
+image support) work on the release bases of the time (guest-components v0.21.0,
+cloud-api-adaptor v0.22.0). The work has since been rebased onto the v0.24.0
+release and re-validated in
+[embedded-images-v0.24.0-validation.md](embedded-images-v0.24.0-validation.md).
 
 > **Why BYOM?**  In BYOM the peer pod "VM" is a Docker container, so we can
 > `docker exec` into it and inspect the CDH journal, mounts, and network state

@@ -79,7 +79,7 @@ Two details matter:
 - Images with **encrypted layers are never recorded** in the map.  Serving
   them from the cache would skip the attestation-gated key release.
 
-The change is a single commit on the `image-rs-embedded-cache-main` branch:
+The change is a single commit on the `image-rs-embedded-cache-v0.23.1` branch:
 
 ```
 feat(image-rs): add opt-in embedded image cache with signature verification
@@ -126,7 +126,7 @@ a different route, using Kata's newer **composable VM image** feature: the cache
 ships as a separate, swappable guest extension image instead of being baked into
 the root filesystem.
 
-Kata 4.0 already mounts purpose-built extension images (like the confidential
+Kata 4.4 already mounts purpose-built extension images (like the confidential
 "coco" extension) read-only into the guest before the agent starts.  We added a
 small, generic base-image unit — `kata-image-cache-setup@.service` — that takes
 an extension carrying pre-pulled layers and a `meta_store.json`, bind-mounts
@@ -162,7 +162,7 @@ We built the CDH daemon and a small helper CLI (`cdh-oneshot`) from the updated
 guest-components branch:
 
 ```
-confidential-data-hub  v0.21.0-04214c4e
+confidential-data-hub  v0.23.1-6beedf9a
 resource providers:    KBS, SEV
 kms plugins:           ALIYUN
 ```
@@ -191,7 +191,7 @@ We took the standard BYOM podvm container image and added:
 
 ### Step 4: Deploy CAA with the embedded VMs
 
-We deployed CAA v0.22.0 on the kind cluster, pointed the BYOM pool at our three
+We deployed CAA v0.24.0 on the kind cluster, pointed the BYOM pool at our three
 embedded VMs, and confirmed everything came up healthy.
 
 ### Step 5: Run the tests
@@ -436,14 +436,16 @@ pull requests:
 
 | Project | Branch | Commits | What |
 |---|---|---|---|
-| guest-components | `image-rs-embedded-cache-main` | `7d169226` | opt-in `reference_db` fast path + signature verification in image-rs |
-| cloud-api-adaptor | `feature/embedded-image-cache-v0.22.0` | `5aea6597`, `fa4553bd` | `image-embedded` build + cache boot service, build guide |
-| kata-containers | `embedded-image-cache-composable` | `97a1a1109`, `24ad8d982`, `68467577` | `kata-image-cache-setup` unit, generator wiring, cache extension builder + design doc |
+| guest-components | `image-rs-embedded-cache-v0.23.1` | `6beedf9a` | opt-in `reference_db` fast path + signature verification in image-rs |
+| cloud-api-adaptor | `feature/embedded-image-cache-v0.24.0` | `a62e16e8`, `f505a9a2`, `65916955` | `image-embedded` build + cache boot service, build guide, GC pin |
+| kata-containers | `embedded-image-cache-composable-4.4.0` | `36b3f75b1`, `52cb69251` | `kata-image-cache-setup` unit, generator wiring, cache extension builder + design doc |
 
-The CAA build pins guest-components commit `7d169226` (`GC_REF`).
+The CAA build pins the guest-components fork at `GC_BRANCH =
+image-rs-embedded-cache-v0.23.1`.
 
-The guest-components and kata-containers branches are based on the latest
-`main` of their projects; the cloud-api-adaptor branch is based on v0.22.0.
+The branches are based on the release tags for the coordinated Confidential
+Containers v0.24.0 release: guest-components `v0.23.1`, cloud-api-adaptor
+`v0.24.0`, and kata-containers `4.4.0`.
 
 The full technical details, build scripts, and test documentation are in the
 project repository:

@@ -6,6 +6,10 @@ marker file.  Proves that multiple images can be served from the embedded cache
 simultaneously, with shared layers deduplicated and each image resolved
 independently by CDH, with all registries unreachable.
 
+> **Rebased to v0.24.0:** the embedded-image work now lives on the v0.24.0
+> release branches and is re-validated in
+> [embedded-images-v0.24.0-validation.md](embedded-images-v0.24.0-validation.md).
+
 ---
 
 ## Result summary

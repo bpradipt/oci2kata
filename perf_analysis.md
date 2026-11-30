@@ -3,7 +3,10 @@
 Definitive measurement of the pod-start latency improvement from embedding a
 container image in the CAA peer pod VM, compared against the non-embedded path.
 Runs were done on the local CAA BYOM kind cluster using the adapted
-latest-release branches (guest-components v0.21.0, cloud-api-adaptor v0.22.0).
+release branches of the time (guest-components v0.21.0, cloud-api-adaptor
+v0.22.0). The work has since been rebased onto the v0.24.0 release and
+re-validated in
+[embedded-images-v0.24.0-validation.md](embedded-images-v0.24.0-validation.md).
 
 ---
 

@@ -6,7 +6,8 @@ cached path**. It is preparation for a PR against
 `confidential-containers/guest-components`.
 
 > **Superseded commit:** this run tested commit `109d08d1`. After review the
-> change was reworked into commit `7d169226` on the same branch:
+> change was reworked into commit `6beedf9a` on the rebased branch
+> `image-rs-embedded-cache-v0.23.1` (base `v0.23.1`):
 >
 > - `reference_db` is keyed and looked up on the normalized reference.
 > - Images with encrypted layers are never recorded in `reference_db`.
@@ -16,8 +17,9 @@ cached path**. It is preparation for a PR against
 > - New unit tests cover the cache miss, the normalized lookup, and a cache
 >   hit rejected by the signature policy.
 >
-> `7d169226` passed `cargo fmt`, `cargo clippy -D warnings` and the new unit
-> tests. The Kata/QEMU runs in this record were not repeated against it.
+> `6beedf9a` passed the build and the cache is re-validated end-to-end on
+> v0.23.1 in
+> [embedded-images-v0.24.0-validation.md](embedded-images-v0.24.0-validation.md).
 
 ---
 

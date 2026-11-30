@@ -5,10 +5,13 @@ embedded image cache as a **Kata composable guest extension image** (the design
 in [composable-embedded-cache.md](composable-embedded-cache.md)) instead of a
 single monolithic rootfs.
 
-> **Superseded commits:** this run tested kata commits `68fe0cc28` and
-> `2ae224d8c` with the out-of-tree `build-image-cache-extension.sh`. The branch
-> `embedded-image-cache-composable` now has `97a1a1109`, `24ad8d982` and
-> `68467577`:
+> **Rebased + re-validated on 4.4.0:** the kata changes now live on
+> `embedded-image-cache-composable-4.4.0` (commits `36b3f75b1`, `52cb69251`),
+> based on kata `4.4.0`. This run (on Kata 4.0.0, commits `68fe0cc28` and
+> `2ae224d8c`) is superseded; the cache is re-validated end-to-end on 4.4.0 in
+> [embedded-images-v0.24.0-validation.md](embedded-images-v0.24.0-validation.md).
+>
+> The reworked commits also:
 >
 > - The setup script refuses an image cache extension that is not dm-verity
 >   verified (this run used a verified extension, so it is unaffected).
@@ -16,8 +19,6 @@ single monolithic rootfs.
 > - Only numeric layer directories are accepted.
 > - The cache extension builder is in-tree:
 >   `tools/osbuilder/image-builder/build_image_cache_extension.sh`.
->
-> This run was not repeated against the new commits.
 
 ---
 
@@ -159,9 +160,9 @@ embedded cache.
 
 ### kata-containers changes (upstream PR)
 
-Branch `embedded-image-cache-composable`:
+Branch `embedded-image-cache-composable-4.4.0` (base `4.4.0`):
 
 ```
-68fe0cc28 agent: add systemd template unit for embedded image cache setup
-2ae224d8c agent: wire image cache setup into extension generator and Makefile
+36b3f75b1 agent: add systemd template unit for embedded image cache setup
+52cb69251 agent: wire image cache setup into extension generator and Makefile
 ```

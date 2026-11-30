@@ -18,8 +18,8 @@ instead of baking the container images into a single monolithic VM rootfs.
 > The image-rs embedded-cache *feature* itself stays generic to both.
 
 > **Implementation status:** implemented on the kata-containers branch
-> `embedded-image-cache-composable` (commits `97a1a1109`, `24ad8d982`,
-> `68467577`). It differs from the proposal below in these points:
+> `embedded-image-cache-composable-4.4.0` (commits `36b3f75b1`, `52cb69251`).
+> It differs from the proposal below in these points:
 >
 > - The unit is a template, `kata-image-cache-setup@<name>.service`, enabled
 >   by the extension generator for **every** extension. It no-ops when the
@@ -36,7 +36,8 @@ instead of baking the container images into a single monolithic VM rootfs.
 >   `tools/osbuilder/image-builder/build_image_cache_extension.sh`. It
 >   pre-pulls in a private mount namespace and packs with kata's
 >   `image_builder.sh`.
-> - The guest-components side (commit `7d169226`) never records images with
+> - The guest-components side (commit `6beedf9a` on
+>   `image-rs-embedded-cache-v0.23.1`) never records images with
 >   encrypted layers and keys `reference_db` on normalized references.
 
 ---
@@ -230,7 +231,7 @@ Two independent things, both unchanged from the current approach:
   extension** (`usr/local/bin/confidential-data-hub`, launched via the
   `components.toml` manifest). So the patch must reach that binary:
   - **Short term** (patch not upstream): rebuild the coco extension from the
-    `image-rs-embedded-cache-main` guest-components branch
+    `image-rs-embedded-cache-v0.23.1` guest-components branch
     (`tools/coco-extension/`), or ship a custom CDH binary in a modified coco
     extension.
   - **Long term**: merge the image-rs change upstream; the stock coco extension

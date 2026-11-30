@@ -8,7 +8,8 @@ pod qcow2 is served by CDH from local cache with zero registry contact.
 >
 > **See also:** [BYOM validation](experiments-byom.md), the same approach
 > validated end-to-end on the local CAA BYOM kind setup with the adapted
-> latest-release branches.
+> release branches. Rebased to v0.24.0 and re-validated in
+> [embedded-images-v0.24.0-validation.md](embedded-images-v0.24.0-validation.md).
 
 ---
 

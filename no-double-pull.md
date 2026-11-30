@@ -10,6 +10,10 @@ This document explains the problem, the measured evidence, and the
 configuration that makes the node **skip the layer download entirely** — so
 the image is only ever pulled once (inside the guest), never on the node.
 
+> **Rebased to v0.24.0:** the embedded-image work now lives on the v0.24.0
+> release branches and is re-validated in
+> [embedded-images-v0.24.0-validation.md](embedded-images-v0.24.0-validation.md).
+
 ---
 
 ## The problem (double pull)
